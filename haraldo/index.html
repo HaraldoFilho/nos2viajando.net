@@ -354,8 +354,8 @@
     }
   }
 
-  var flights_text = n_dom_flights + strings_dict['FLIGHTS_DOMESTIC'] + "\n" + n_int_flights + strings_dict['FLIGHTS_INTERNATIONAL'];
-  var trips_text = n_loc_trips + strings_dict['TRIPS_LOCAL'] + "\n" + n_dom_trips + strings_dict['TRIPS_DOMESTIC'] + "\n" + n_int_trips + strings_dict['TRIPS_INTERNATIONAL'];
+  var flights_text = n_int_flights + strings_dict['FLIGHTS_INTERNATIONAL'] + "\n" + n_dom_flights + strings_dict['FLIGHTS_DOMESTIC'];
+  var trips_text = n_int_trips + strings_dict['TRIPS_INTERNATIONAL'] + "\n" + n_dom_trips + strings_dict['TRIPS_DOMESTIC'] + "\n" + n_loc_trips + strings_dict['TRIPS_LOCAL'];
 
   var distance_str = distance/1000 + " km";
   if (userLang != 'pt-BR') {
