@@ -460,11 +460,11 @@ function showSideBar() {
 }
 
 function hideSideBarTab() {
-  document.getElementById('close-sidebar').style = 'margin-left:289px';
+  // document.getElementById('close-sidebar').style = 'margin-left:289px';
 }
 
 function showSideBarTab() {
-  document.getElementById('close-sidebar').style = 'margin-left:310px';
+  // document.getElementById('close-sidebar').style = 'margin-left:310px';
 }
 
 function expandSelector() {
