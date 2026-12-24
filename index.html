@@ -153,10 +153,6 @@
 
     mapboxgl.accessToken = mapbox_token;
 
-    var previous_bbox;
-    var current_bbox = [];
-    var current_coords = [];
-
     var far_north = home;
     var far_east = home;
     var far_south = home;
@@ -184,6 +180,10 @@
     .concat(parks);
 
     var initial_bbox = getInitialBoundingBox(places, ref_long);
+
+    var previous_bbox;
+    var current_bbox = initial_bbox;
+    var current_coords = [];
 
     var current_map_style = 'mapbox://styles/mapbox/streets-v11';
 
@@ -414,7 +414,10 @@
     countries_panel.setAttribute('style', 'height:'.concat(panel_height.toString().concat('px')));
     lists.setAttribute('style', 'top:'.concat(lists_height.toString().concat('px')));
 
-    document.getElementById('zoom-out-icon').addEventListener('click', function() { fitBoundingBox(map, initial_bbox, init_x_offset, init_y_offset, map_padding, false) });
+    document.getElementById('zoom-out-icon').addEventListener('click', function() {
+      fitBoundingBox(map, initial_bbox, init_x_offset, init_y_offset, map_padding, false);
+      fitBoundingBox(map_fullwindow, initial_bbox, init_fw_x_offset, init_fw_y_offset, map_padding_fw, false);
+    });
     document.getElementById('fullwindow-zoom-out-icon').addEventListener('click', function() {
       fitBoundingBox(map_fullwindow, initial_bbox, init_fw_x_offset, init_fw_y_offset, map_padding_fw, false);
     });

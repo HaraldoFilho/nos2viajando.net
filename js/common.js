@@ -164,7 +164,7 @@ function addListenerToFlags(id, padding) {
   document.getElementById(id).addEventListener('click', function() {
     fitRegion(map, id, padding);
     if (map_fullwindow != null) {
-      fitBoundingBox(map_fullwindow, current_bbox, init_fw_x_offset, init_fw_y_offset, map_padding_fw, true);
+      fitRegion(map_fullwindow, id, map_padding_fw);
     }
   });
 }
